@@ -1,0 +1,47 @@
+[
+  {
+    "id":"task_001",
+    "title":"Study JavaScript",
+    "dueDate":"2026-06-20",
+    "duration":120,
+    "tag":"Academics",
+    "createdAt":"2026-06-18T10:00:00Z",
+    "updatedAt":"2026-06-18T10:00:00Z"
+  },
+  {
+    "id":"task_002",
+    "title":"Football Practice",
+    "dueDate":"2026-06-19",
+    "duration":90,
+    "tag":"Sports",
+    "createdAt":"2026-06-18T10:00:00Z",
+    "updatedAt":"2026-06-18T10:00:00Z"
+  },
+  {
+    "id":"task_003",
+    "title":"Club Meeting",
+    "dueDate":"2026-06-22",
+    "duration":60,
+    "tag":"Student Life",
+    "createdAt":"2026-06-18T10:00:00Z",
+    "updatedAt":"2026-06-18T10:00:00Z"
+  },
+  {
+    "id":"task_004",
+    "title":"Math Revision",
+    "dueDate":"2026-06-21",
+    "duration":180,
+    "tag":"Academics",
+    "createdAt":"2026-06-18T10:00:00Z",
+    "updatedAt":"2026-06-18T10:00:00Z"
+  },
+  {
+    "id":"task_005",
+    "title":"Gym Session",
+    "dueDate":"2026-06-23",
+    "duration":75,
+    "tag":"Health",
+    "createdAt":"2026-06-18T10:00:00Z",
+    "updatedAt":"2026-06-18T10:00:00Z"
+  }
+]

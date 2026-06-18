@@ -1,231 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Student Finance Tracker</title>
-    <link rel="stylesheet" href="styles/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Life Planner</title>
+  <link rel="stylesheet" href="./styles/main.css">
 </head>
 <body>
-    <!-- Skip to content link for accessibility -->
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <div class="app-container">
-        <!-- Header -->
-        <header class="site-header" role="banner">
-            <h1>💰 Student Finance Tracker</h1>
-            <p class="tagline">Track your spending, stay on budget</p>
-        </header>
-
-        <!-- Navigation -->
-        <nav class="main-nav" role="navigation" aria-label="Main navigation">
-            <ul>
-                <li><button class="nav-btn active" data-page="dashboard">📊 Dashboard</button></li>
-                <li><button class="nav-btn" data-page="transactions">💸 Transactions</button></li>
-                <li><button class="nav-btn" data-page="add">➕ Add Transaction</button></li>
-                <li><button class="nav-btn" data-page="settings">⚙️ Settings</button></li>
-                <li><button class="nav-btn" data-page="about">ℹ️ About</button></li>
-            </ul>
-        </nav>
-
-        <!-- Main Content -->
-        <main id="main-content" role="main">
-            <!-- Dashboard Page -->
-            <section id="dashboard-page" class="page active" aria-labelledby="dashboard-heading">
-                <h2 id="dashboard-heading">Financial Dashboard</h2>
-                
-                <!-- Stats Grid -->
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <h3>Total Transactions</h3>
-                        <p class="stat-number" id="total-transactions">0</p>
-                    </div>
-                    <div class="stat-card">
-                        <h3>Total Spent</h3>
-                        <p class="stat-number" id="total-spent">$0.00</p>
-                    </div>
-                    <div class="stat-card">
-                        <h3>Average Transaction</h3>
-                        <p class="stat-number" id="average-transaction">$0.00</p>
-                    </div>
-                    <div class="stat-card">
-                        <h3>Top Category</h3>
-                        <p class="stat-number" id="top-category">—</p>
-                    </div>
-                </div>
-
-                <!-- Budget Cap Section with ARIA Live -->
-                <div class="budget-section">
-                    <h3>Monthly Budget Cap</h3>
-                    <div class="budget-control">
-                        <label for="budget-cap">Set monthly limit ($):</label>
-                        <input type="number" id="budget-cap" step="100" min="0" placeholder="e.g., 1000">
-                        <button id="set-budget-btn">Set Cap</button>
-                    </div>
-                    <div id="budget-status" class="budget-status" role="status" aria-live="polite">
-                        No budget cap set
-                    </div>
-                </div>
-
-                <!-- Last 7 Days Trend -->
-                <div class="trend-section">
-                    <h3>Last 7 Days Spending Trend</h3>
-                    <canvas id="spending-chart" width="400" height="200" aria-label="Bar chart showing daily spending for the last 7 days"></canvas>
-                </div>
-            </section>
-
-            <!-- Transactions Page -->
-            <section id="transactions-page" class="page" aria-labelledby="transactions-heading">
-                <h2 id="transactions-heading">All Transactions</h2>
-                
-                <!-- Search Bar -->
-                <div class="search-section">
-                    <label for="regex-search">Regex Search:</label>
-                    <input type="text" id="regex-search" placeholder="e.g., /food/i or /coffee|tea/" aria-describedby="search-hint">
-                    <button id="search-btn">🔍 Search</button>
-                    <button id="clear-search-btn">Clear</button>
-                    <small id="search-hint">Use JavaScript regex patterns (e.g., /food/i, /^coffee/, /\d{2}\.00$/)</small>
-                    <div id="search-error" class="error-message" role="alert" aria-live="assertive"></div>
-                </div>
-
-                <!-- Sort Controls -->
-                <div class="sort-controls">
-                    <label>Sort by:</label>
-                    <button class="sort-btn" data-sort="description">Description ↕</button>
-                    <button class="sort-btn" data-sort="amount">Amount ↕</button>
-                    <button class="sort-btn" data-sort="date">Date ↕</button>
-                    <button class="sort-btn" data-sort="category">Category ↕</button>
-                </div>
-
-                <!-- Transactions Table (responsive) -->
-                <div class="table-container">
-                    <table class="transactions-table" aria-label="Transaction history">
-                        <thead>
-                            <tr>
-                                <th>Description</th>
-                                <th>Amount</th>
-                                <th>Category</th>
-                                <th>Date</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="transactions-tbody">
-                            <tr><td colspan="5">Loading...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- Add Transaction Page -->
-            <section id="add-page" class="page" aria-labelledby="add-heading">
-                <h2 id="add-heading">Add / Edit Transaction</h2>
-                <form id="transaction-form" novalidate>
-                    <input type="hidden" id="edit-id" value="">
-                    
-                    <div class="form-group">
-                        <label for="description">Description:</label>
-                        <input type="text" id="description" required maxlength="100">
-                        <small class="field-hint">Letters, numbers, spaces (no leading/trailing spaces)</small>
-                        <div class="field-error" id="description-error" role="alert"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="amount">Amount ($):</label>
-                        <input type="number" id="amount" step="0.01" required>
-                        <small class="field-hint">Positive number with up to 2 decimals</small>
-                        <div class="field-error" id="amount-error" role="alert"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="category">Category:</label>
-                        <select id="category" required>
-                            <option value="">Select a category</option>
-                            <option value="Food">🍔 Food</option>
-                            <option value="Books">📚 Books</option>
-                            <option value="Transport">🚗 Transport</option>
-                            <option value="Entertainment">🎮 Entertainment</option>
-                            <option value="Fees">📋 Fees</option>
-                            <option value="Other">📌 Other</option>
-                        </select>
-                        <div class="field-error" id="category-error" role="alert"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="date">Date (YYYY-MM-DD):</label>
-                        <input type="date" id="date" required>
-                        <div class="field-error" id="date-error" role="alert"></div>
-                    </div>
-
-                    <div class="form-actions">
-                        <button type="submit" id="submit-btn">Add Transaction</button>
-                        <button type="button" id="cancel-edit-btn" style="display:none;">Cancel Edit</button>
-                    </div>
-                </form>
-            </section>
-
-            <!-- Settings Page -->
-            <section id="settings-page" class="page" aria-labelledby="settings-heading">
-                <h2 id="settings-heading">Settings</h2>
-                
-                <div class="settings-section">
-                    <h3>Currency Settings</h3>
-                    <div class="form-group">
-                        <label for="base-currency">Base Currency:</label>
-                        <select id="base-currency">
-                            <option value="USD">USD ($)</option>
-                            <option value="EUR">EUR (€)</option>
-                            <option value="GBP">GBP (£)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="exchange-rate">Exchange Rate (to secondary currency):</label>
-                        <input type="number" id="exchange-rate" step="0.01" value="1.0">
-                        <small>Example: If base is USD and secondary is EUR, rate = 0.85</small>
-                    </div>
-                    <div class="form-group">
-                        <label for="secondary-currency">Secondary Currency:</label>
-                        <select id="secondary-currency">
-                            <option value="EUR">EUR (€)</option>
-                            <option value="GBP">GBP (£)</option>
-                            <option value="USD">USD ($)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="settings-section">
-                    <h3>Data Management</h3>
-                    <button id="export-json">📤 Export to JSON</button>
-                    <label for="import-file" class="import-label">📥 Import from JSON:</label>
-                    <input type="file" id="import-file" accept=".json">
-                    <button id="reset-data" class="danger-btn">⚠️ Reset All Data</button>
-                </div>
-            </section>
-
-            <!-- About Page -->
-            <section id="about-page" class="page" aria-labelledby="about-heading">
-                <h2 id="about-heading">About</h2>
-                <p><strong>Student Finance Tracker</strong> - A responsive web app for managing personal finances.</p>
-                <h3>Contact</h3>
-                <p>GitHub: <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer">yourusername</a></p>
-                <p>Email: your.email@university.com</p>
-                <h3>Regex Patterns Used</h3>
-                <ul>
-                    <li><code>/^\S(?:.*\S)?$/</code> - No leading/trailing spaces</li>
-                    <li><code>/^(0|[1-9]\d*)(\.\d{1,2})?$/</code> - Valid amount (positive number, 2 decimals)</li>
-                    <li><code>/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/</code> - Valid date format</li>
-                    <li><code>/^[A-Za-z]+(?:[ -][A-Za-z]+)*$/</code> - Category validation</li>
-                    <li><strong>Advanced:</strong> <code>/\b(\w+)\s+\1\b/</code> - Detects duplicate words (e.g., "coffee coffee")</li>
-                </ul>
-                <h3>Keyboard Navigation</h3>
-                <p>Use <kbd>Tab</kbd> to navigate, <kbd>Enter</kbd> to activate buttons, <kbd>Escape</kbd> to cancel editing.</p>
-            </section>
-        </main>
-
-        <footer role="contentinfo">
-            <p>© 2025 Student Finance Tracker | Accessible & Responsive</p>
-        </footer>
+  <header>
+    <div class="container header-flex">
+      <h1>Campus Life Planner</h1>
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#planner">Planner</a></li>
+          <li><a href="#settings">Settings</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
     </div>
+  </header>
 
-    <script type="module" src="scripts/main.js"></script>
+  <main id="main-content" class="container">
+    <div id="aria-live-region" class="sr-only" aria-live="polite" role="status"></div>
+
+    <section id="dashboard" aria-labelledby="dash-heading">
+      <h2 id="dash-heading">Dashboard & Stats</h2>
+      <div class="stats-grid">
+        <div class="stat-card">Total Tasks: <span id="stat-total">0</span></div>
+        <div class="stat-card">Total Time: <span id="stat-duration">0</span> min</div>
+        <div class="stat-card">Top Tag: <span id="stat-tag">None</span></div>
+        <div class="stat-card">Cap Status: <span id="stat-cap">Under Limit</span></div>
+      </div>
+    </section>
+
+    <section id="planner" aria-labelledby="planner-heading">
+      <h2 id="planner-heading">Manage Tasks</h2>
+      
+      <div class="panel">
+        <h3>Add / Edit Task</h3>
+        <form id="task-form" novalidate>
+          <input type="hidden" id="task-id">
+          
+          <div class="form-group">
+            <label for="title">Task Title</label>
+            <input type="text" id="title" required placeholder="e.g., CS101 Assignment">
+            <span class="error-msg" id="error-title"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dueDate">Due Date</label>
+              <input type="date" id="dueDate" required>
+              <span class="error-msg" id="error-dueDate"></span>
+            </div>
+            
+            <div class="form-group">
+              <label for="duration">Duration (minutes)</label>
+              <input type="number" id="duration" required min="1" step="0.1">
+              <span class="error-msg" id="error-duration"></span>
+            </div>
+            
+            <div class="form-group">
+              <label for="tag">Tag</label>
+              <input type="text" id="tag" required placeholder="e.g., Study">
+              <span class="error-msg" id="error-tag"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Save Task</button>
+          <button type="reset" class="btn btn-secondary" id="btn-reset">Cancel</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="search-bar">
+          <label for="search-input">Regex Search:</label>
+          <input type="text" id="search-input" placeholder="e.g., ^@tag:\w+">
+          <label><input type="checkbox" id="search-case" checked> Case Insensitive</label>
+        </div>
+
+        <div class="table-responsive">
+          <table id="tasks-table">
+            <thead>
+              <tr>
+                <th><button class="sort-btn" data-sort="title">Title ↕</button></th>
+                <th><button class="sort-btn" data-sort="dueDate">Date ↕</button></th>
+                <th><button class="sort-btn" data-sort="duration">Duration ↕</button></th>
+                <th>Tag</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tasks-tbody">
+              </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="split-section">
+      <section id="settings" aria-labelledby="settings-heading">
+        <h2 id="settings-heading">Settings</h2>
+        <div class="panel">
+          <label for="time-cap">Weekly Time Cap (minutes):</label>
+          <input type="number" id="time-cap" value="1200">
+          <button id="btn-export" class="btn btn-secondary">Export JSON</button>
+          <label for="btn-import" class="btn btn-secondary import-label">Import JSON</label>
+          <input type="file" id="btn-import" accept=".json" class="sr-only">
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
+        <div class="panel">
+          <p>Campus Life Planner helps students manage time effectively.</p>
+          <p>Created by: <strong>Benito Isingizwe</strong></p>
+          <p>Contact: <a href="mailto:you@example.com">i.benito@alustudent.com</a> | <a href="https://github.com/ibenito-cpu" target="_blank">GitHub</a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Campus Life Planner. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./scripts/app.js"></script>
 </body>
-</html>
+</html> 
