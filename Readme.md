@@ -2,6 +2,8 @@
 
 A responsive and accessible web application that helps students organize tasks, events, and study schedules. Built with HTML, CSS, and JavaScript using a mobile-first approach and local storage for data persistence.
 
+Deployment link : https://kniyonkuru-netizen.github.io/campus-life-planner/
+
 
 
 ## Features
