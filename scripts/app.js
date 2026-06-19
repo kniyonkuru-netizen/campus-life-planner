@@ -63,7 +63,7 @@ form.addEventListener('submit', (e) => {
     refreshUI();
 });
 
-// Table Actions (Delegation)
+
 document.getElementById('tasks-tbody').addEventListener('click', (e) => {
     const id = e.target.getAttribute('data-id');
     if (e.target.classList.contains('btn-del')) {
@@ -93,11 +93,11 @@ document.querySelectorAll('.sort-btn').forEach(btn => {
     });
 });
 
-// Live Search
+
 searchInput.addEventListener('input', refreshUI);
 searchCase.addEventListener('change', refreshUI);
 
-// Settings (Cap, Export, Import)
+
 capInput.addEventListener('change', (e) => {
     updateTimeCap(e.target.value); refreshUI();
 });

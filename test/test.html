@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Life Planner - Regex Tests</title>
+  <link rel="stylesheet" href="test.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Campus Life Planner - Validation Tests</h1>
+    <p>Regex validation test results required for Milestone 3.</p>
+
+    <section id="results"></section>
+  </main>
+
+  <script>
+    const tests = [
+      {
+        name: "Title Validation",
+        regex: /^\S(?:.*\S)?$/,
+        valid: "Complete Assignment",
+        invalid: "  Complete Assignment  "
+      },
+      {
+        name: "Duration Validation",
+        regex: /^(0|[1-9]\d*)(\.\d{1,2})?$/,
+        valid: "120",
+        invalid: "-50"
+      },
+      {
+        name: "Date Validation",
+        regex: /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/,
+        valid: "2025-06-20",
+        invalid: "20/06/2025"
+      },
+      {
+        name: "Tag Validation",
+        regex: /^[A-Za-z]+(?:[ -][A-Za-z]+)*$/,
+        valid: "Study Group",
+        invalid: "Study123"
+      },
+      {
+        name: "Advanced Regex (Duplicate Words)",
+        regex: /\b(\w+)\s+\1\b/i,
+        valid: "meeting meeting",
+        invalid: "group project"
+      }
+    ];
+
+    const results = document.getElementById("results");
+
+    tests.forEach(test => {
+      const validPass = test.regex.test(test.valid);
+      const invalidPass = !test.regex.test(test.invalid);
+
+      const div = document.createElement("div");
+      div.className = "test-card";
+
+      div.innerHTML = `
+        <h2>${test.name}</h2>
+        <p><strong>Valid Input:</strong> ${test.valid}</p>
+        <p class="${validPass ? 'pass' : 'fail'}">
+          ${validPass ? '✓ PASS' : '✗ FAIL'}
+        </p>
+
+        <p><strong>Invalid Input:</strong> ${test.invalid}</p>
+        <p class="${invalidPass ? 'pass' : 'fail'}">
+          ${invalidPass ? '✓ PASS' : '✗ FAIL'}
+        </p>
+      `;
+
+      results.appendChild(div);
+    });
+  </script>
+</body>
+</html>
