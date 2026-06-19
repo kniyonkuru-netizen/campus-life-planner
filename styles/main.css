@@ -228,6 +228,14 @@ mark {
     padding: 0.1em 0.2em;
     border-radius: 2px;
 }
+footer {
+    text-align: center;
+    padding: 1rem 0;
+    background: var(--surface);
+    margin-top: 2rem;
+    font-size: 0.875rem;
+    color: var(--text-light);
+}
 
 /* Mobile-First Breakpoints */
 @media (max-width: 767px) {
@@ -257,7 +265,7 @@ mark {
     td {
         border: none;
         position: relative;
-        
+
         padding-left: 50%;
         text-align: right;
     }
